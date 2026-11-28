@@ -1,36 +1,22 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ESTATIQ
 
-## Getting Started
+Polskojęzyczny portal demonstracyjny z wyszukiwarką mieszkań, domów, działek i lokali. Katalog zawiera 48 fikcyjnych ofert w sześciu miastach. Ulubione i porównanie maksymalnie trzech ofert są zapisywane lokalnie w przeglądarce. Formularze kontaktowe służą wyłącznie do demonstracji.
 
-First, run the development server:
+## Uruchomienie
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. Zainstaluj zależności przez `npm ci`.
+2. W pliku `.env.local` ustaw wartości z projektu Neon. Wzór zawiera `.env.example`. `DATABASE_URL` jest bezpośrednim adresem do skryptu inicjalizującego, a `DATABASE_URL_POOLED` to adres używany przez serwer aplikacji.
+3. Uruchom `npm run db:seed`, aby utworzyć tabelę `estatiq_properties` i załadować 48 ofert. Ponowne uruchomienie zachowuje istniejące rekordy.
+4. Uruchom `npm run dev` i otwórz [lokalny portal](http://localhost:3000).
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Aplikacja pobiera oferty z Neon po stronie serwera. Dostęp do bazy jest potrzebny także przy `npm run build`, ponieważ strony ofert i mapa witryny są generowane statycznie. `npm run start` uruchamia lokalny podgląd kompilacji produkcyjnej.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Wdrożenie na Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Zaimportuj repozytorium i wybierz preset **Next.js**. Ustaw katalog główny na katalog zawierający `package.json`.
+2. W ustawieniach projektu dodaj `DATABASE_URL_POOLED` z Neon do środowisk, które mają działać, np. Production i Preview. Adres jest potrzebny podczas kompilacji i działania witryny. Przy istniejącym katalogu w Neon nie trzeba ponownie inicjalizować bazy.
+3. Wdróż projekt z domyślną komendą kompilacji. Adresy kanoniczne i mapa witryny korzystają z domeny produkcyjnej Vercel. Możesz podać własny adres z `https://` przez `NEXT_PUBLIC_SITE_URL`.
 
-## Learn More
+## Zdjęcia i mapa
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Fotografie architektury i wnętrz pochodzą z [Unsplash](https://unsplash.com/license) i [Pexels](https://www.pexels.com/license/). Są ilustracjami przykładowych ofert. Portrety w profilach agentów mają charakter ilustracyjny. Mapa wykorzystuje [OpenStreetMap](https://www.openstreetmap.org/copyright).
